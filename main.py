@@ -1,13 +1,22 @@
-from src.simulation import Simulation2D
-from src.simulation import Config, GeneticConfig
-from src.simulation.simulation import SimulationConfig
+from simulation.config import Config, DeapConfig, GeneticConfig, SimulationConfig
+from simulation.simulation import Simulation
 
 
 def setup_cfg() -> Config:
     """Set up the configuration for the simulation"""
 
     # config for genetic optimization
+    deap_cfg = DeapConfig(
+        ["F_active", "D_r", "kT"],
+        [
+            (1.0, 60.0),  # active force
+            (0.05, 5.0),  # D_r
+            (0.05, 2.0),  # kT
+        ],
+    )
+
     gen_cfg = GeneticConfig(
+        deap_cfg=deap_cfg,
         pop_size=24,
         gen_count=30,
         cxpb=0.6,
@@ -32,11 +41,12 @@ def setup_cfg() -> Config:
 
     return cfg
 
+
 def run():
     """Run the simulation"""
 
-    cfg = setup_cfg()
-    sim = Simulation2D(cfg)
+    sim = Simulation(setup_cfg())
+
 
 if __name__ == "__main__":
     run()
