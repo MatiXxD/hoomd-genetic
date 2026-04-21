@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class DeapConfig:
     param_names: list[str]
@@ -18,6 +19,7 @@ class GeneticConfig:
     mut_sigma: float
     mut_indpb: float
 
+
 @dataclass
 class SimulationConfig:
     n: int
@@ -26,6 +28,8 @@ class SimulationConfig:
     eq_steps: int
     prod_steps: int
     sample_period: int
+    is_gpu: bool
+
 
 @dataclass
 class Config:

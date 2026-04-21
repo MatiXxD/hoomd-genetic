@@ -35,6 +35,7 @@ def setup_cfg() -> Config:
         eq_steps=50_000,
         prod_steps=120_000,
         sample_period=2000,
+        is_gpu=False,
     )
 
     cfg = Config(gen_cfg, sim_cfg)
@@ -44,8 +45,8 @@ def setup_cfg() -> Config:
 
 def run():
     """Run the simulation"""
-
     sim = Simulation(setup_cfg())
+    sim.run()
 
 
 if __name__ == "__main__":
