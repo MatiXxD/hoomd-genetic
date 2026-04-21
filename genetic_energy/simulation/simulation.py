@@ -16,11 +16,10 @@ class Simulation:
         self.cfg = config
 
         # setup device
-        if not self.cfg.sim_cfg.is_gpu:
-            self._device = hoomd.device.CPU()
+        if self.cfg.sim_cfg.is_gpu:
+            self._device = hoomd.device.GPU()
         else:
-            # TODO: GPU support
-            pass
+            self._device = hoomd.device.CPU()
 
         # setup deap
         self._setup_deap()
@@ -140,11 +139,9 @@ class Simulation:
     def _run_sim(self, params) -> float:
         scfg = self.cfg.sim_cfg
 
-        # get params
-        # TODO: not hardcode params, use config instead
-        f_active = params["F_active"]
-        d_r = params["D_r"]
-        kt = params["kT"]
+        # get params (decoded in the same order as deap_cfg.param_names)
+        dcfg = self.cfg.gen_cfg.deap_cfg
+        f_active, d_r, kt = (params[name] for name in dcfg.param_names)
 
         # create simulation
         sim = hoomd.Simulation(device=self._device, seed=random.randint(0, 2 ** 16))
