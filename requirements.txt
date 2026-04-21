@@ -1,0 +1,6 @@
+deap==1.4.3
+eigen==0.1.1
+numpy==2.4.4
+pybind11==3.0.3
+stonefish-license-manager==0.6.6
+x21==0.5.3
